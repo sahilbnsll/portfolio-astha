@@ -66,7 +66,7 @@ export function CaseStudy({ study, index, preview = false }: { study: Study; ind
             <p className={`eyebrow ${a.blockMuted}`}>
               {study.category} · {study.duration}
             </p>
-            <h3 id={`${study.slug}-title`} className="display mt-3 text-[clamp(3.25rem,8vw,6.5rem)]">
+            <h3 id={`${study.slug}-title`} className="display mt-3 break-words text-[clamp(2.4rem,10.5vw,6.5rem)] leading-[0.95]">
               {study.brand}
             </h3>
             <p className={`mt-6 max-w-lg text-[17px] leading-relaxed ${a.blockMuted}`}>{study.summary}</p>

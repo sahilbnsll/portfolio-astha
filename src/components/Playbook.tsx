@@ -36,7 +36,7 @@ export function Playbook() {
           <p className="max-w-sm text-lg text-ink-2">Each platform has its own rules. Here&rsquo;s what I run on each one.</p>
         </div>
 
-        <div role="tablist" aria-label="Platforms" className="mt-12 flex gap-2 overflow-x-auto pb-1" data-reveal>
+        <div role="tablist" aria-label="Platforms" className="mt-12 flex flex-wrap gap-2" data-reveal>
           {site.playbook.map((t, i) => (
             <button
               key={t.platform}
@@ -124,28 +124,30 @@ const shadow = "shadow-[0_24px_50px_-20px_rgb(0_0_0/0.6)]";
 function LinkedInMock() {
   return (
     <div className="relative w-full max-w-md">
+      {/* Back card, in the flow. Its caption sits at the top so the front card only ever
+          overlaps the plain lower edge of the video, never text. */}
       <a
         href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7436741409069633536"
         target="_blank"
         rel="noreferrer"
-        className={`absolute -right-2 -top-8 w-[72%] rotate-[4deg] overflow-hidden rounded-2xl bg-white text-[#191919] ${shadow}`}
+        className={`relative ml-auto block w-[76%] rotate-[3deg] overflow-hidden rounded-2xl bg-white text-[#191919] ${shadow}`}
       >
         <div className="relative aspect-video bg-tomato text-paper">
-          <Image src="/images/work/rk-llp.jpg" alt="" fill sizes="300px" className="object-cover object-[50%_30%]" />
-          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent px-3 pb-2 pt-6 text-[12px] font-semibold">
-            Why so many startups choose an LLP
+          <Image src="/images/work/rk-llp.jpg" alt="" fill sizes="320px" className="object-cover object-[50%_30%]" />
+          <span className="absolute inset-x-0 top-0 bg-gradient-to-b from-ink/85 via-ink/50 to-transparent px-3 pb-6 pt-2.5">
+            <span className="block text-[12px] font-semibold leading-snug">Why so many startups choose an LLP</span>
+            <span className="mt-1 block text-[10.5px] text-paper/80">RegisterKaro · 203,926 followers</span>
           </span>
-          <span className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-paper/90 text-ink">
+          <span className="absolute bottom-12 right-2 grid h-7 w-7 place-items-center rounded-full bg-paper/90 text-ink">
             <Icon name="play" className="h-3 w-3" />
           </span>
         </div>
-        <p className="px-3 py-2 text-[11px] text-[#666]">RegisterKaro · 203,926 followers</p>
       </a>
       <a
         href="https://www.linkedin.com/feed/update/urn:li:activity:7533055154644746241"
         target="_blank"
         rel="noreferrer"
-        className={`relative mt-20 block rotate-[-1.5deg] rounded-2xl bg-white p-5 text-[#191919] ${shadow}`}
+        className={`relative -mt-9 block rotate-[-1.5deg] rounded-2xl bg-white p-5 text-[#191919] ${shadow}`}
       >
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-lg bg-ink font-display text-sm font-bold text-mustard">BP</span>

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { site } from "@/content/site";
+import { FitToWidth } from "@/components/FitToWidth";
 import { Icon, Sparkle } from "@/components/Icon";
+import { ResumeButton } from "@/components/ResumeButton";
 
 /**
  * A simple one-page A4 resume (794 × 1123 CSS px): a main column for profile, experience and
@@ -96,7 +98,7 @@ const skills = [
   "Analytics & reporting",
 ];
 
-const tools = ["Meta Ads Manager", "Meta Business Suite", "Instagram Insights", "YouTube Studio", "LinkedIn", "Canva", "CapCut", "Claude AI", "ChatGPT", "Google Sheets", "MS Office"];
+const tools = ["Meta Ads & Business Suite", "Instagram Insights", "YouTube Studio", "LinkedIn", "Canva", "CapCut", "Claude AI", "ChatGPT", "Google Sheets", "MS Office"];
 
 const linkedin = site.socials.find((s) => s.platform === "linkedin");
 const instagram = site.socials.find((s) => s.platform === "instagram");
@@ -120,11 +122,21 @@ export default function ResumePage() {
           html, body { background: transparent; }
           .grain::after { display: none; }
           .resume-sheet { box-shadow: none !important; margin: 0 !important; }
+          .fit-to-width { zoom: 1 !important; }
+          .resume-toolbar { display: none !important; }
         }
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       `}</style>
 
-      <main className="flex justify-center py-10 print:py-0">
+      <nav className="resume-toolbar container-page flex max-w-[794px] flex-wrap items-center justify-between gap-3 pt-6 print:hidden" aria-label="Resume">
+        <a href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:underline">
+          <Icon name="arrow" className="h-4 w-4 rotate-180" /> Back to portfolio
+        </a>
+        <ResumeButton variant="outline" label="Download PDF" className="min-h-10 bg-paper px-4" />
+      </nav>
+
+      <main className="flex justify-center py-6 sm:py-10 print:py-0">
+        <FitToWidth width={794}>
         <article
           className="resume-sheet grid h-[1123px] w-[794px] grid-cols-[1fr_262px] overflow-hidden bg-paper text-ink shadow-[0_30px_80px_-30px_rgb(0_0_0/0.45)]"
           aria-label={`${site.name} resume`}
@@ -285,6 +297,7 @@ export default function ResumePage() {
             </section>
           </aside>
         </article>
+        </FitToWidth>
       </main>
     </>
   );

@@ -18,6 +18,7 @@ import {
 const ICONS: Record<string, SimpleIcon> = {
   "meta ads manager": siMeta,
   "meta business suite": siMeta,
+  "meta ads & business suite": siMeta,
   "instagram insights": siInstagram,
   instagram: siInstagram,
   "youtube studio": siYoutubestudio,

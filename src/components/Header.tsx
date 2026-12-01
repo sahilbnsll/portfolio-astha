@@ -52,7 +52,7 @@ export function Header({ solid: alwaysSolid = false }: { solid?: boolean } = {})
           <span className="display text-xl tracking-tight">{site.name}</span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {nav.map((n) => (
             <a key={n.href} href={n.href} className="text-sm font-medium opacity-85 transition hover:opacity-100">
               {n.label}
@@ -66,7 +66,7 @@ export function Header({ solid: alwaysSolid = false }: { solid?: boolean } = {})
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -76,7 +76,7 @@ export function Header({ solid: alwaysSolid = false }: { solid?: boolean } = {})
         </button>
       </div>
 
-      <div id="mobile-nav" hidden={!open} className="border-t border-ink/10 bg-paper md:hidden">
+      <div id="mobile-nav" hidden={!open} className="border-t border-ink/10 bg-paper lg:hidden">
         <nav aria-label="Mobile" className="container-page flex flex-col py-4">
           {nav.map((n) => (
             <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="display border-b border-ink/10 py-4 text-3xl">

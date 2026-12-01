@@ -1,3 +1,5 @@
+"use client";
+
 import { site } from "@/content/site";
 import { Icon } from "./Icon";
 
@@ -12,7 +14,13 @@ const styles = {
   ink: "bg-ink text-paper hover:bg-forest",
 };
 
-/** Downloads her resume PDF (site.cvUrl). Renders nothing when no resume is set. */
+const fileName = `${site.name.replace(/\s+/g, "_")}_Resume.pdf`;
+
+/**
+ * One click does both: opens the resume PDF in a new tab (the link itself) and saves a copy
+ * (a second, programmatic link with `download`). Without JavaScript it still opens the PDF.
+ * Renders nothing when no resume is set.
+ */
 export function ResumeButton({
   variant = "outline",
   label = "Download resume",
@@ -25,11 +33,26 @@ export function ResumeButton({
   onClick?: () => void;
 }) {
   if (!site.cvUrl) return null;
+  const url = site.cvUrl;
+
+  const startDownload = () => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    onClick?.();
+  };
+
   return (
     <a
-      href={site.cvUrl}
-      download={`${site.name.replace(/\s+/g, "_")}_Resume.pdf`}
-      onClick={onClick}
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={startDownload}
       className={`pill ${styles[variant]} ${className}`}
     >
       <Icon name="download" className="h-4 w-4" />

@@ -37,11 +37,11 @@ export function About() {
         <div className="relative lg:col-span-5" data-reveal style={{ ["--reveal-delay" as string]: "120ms" }}>
           <div className="relative mx-auto max-w-sm rounded-[1.75rem] bg-forest px-8 pb-36 pt-10">
             <Portrait variant="arch" className="mx-auto w-full max-w-[16rem]" />
-            <span className="absolute -left-4 top-24 rotate-[-4deg] rounded-full bg-mustard px-4 py-2 text-sm font-semibold text-ink shadow-[0_4px_0_rgb(var(--ink))] sm:-left-10">
+            <span className="absolute left-2 top-24 rotate-[-4deg] whitespace-nowrap rounded-full bg-mustard px-4 py-2 text-sm font-semibold text-ink shadow-[0_4px_0_rgb(var(--ink))] sm:-left-10">
               <Icon name="pin" className="mr-1 inline h-4 w-4 align-[-3px]" />
               {site.location}
             </span>
-            <span className="absolute -right-3 top-[48%] rotate-[3deg] rounded-full bg-mustard px-4 py-2 text-sm font-semibold text-ink shadow-[0_4px_0_rgb(var(--ink))] sm:-right-8">
+            <span className="absolute right-2 top-[48%] rotate-[3deg] whitespace-nowrap rounded-full bg-mustard px-4 py-2 text-sm font-semibold text-ink shadow-[0_4px_0_rgb(var(--ink))] sm:-right-8">
               <span className="mr-2 inline-block h-2 w-2 rounded-full bg-forest align-middle" />
               Open to work
             </span>
@@ -97,17 +97,17 @@ export function About() {
         {site.brands.length > 0 && (
           <div className="mt-12" data-reveal>
             <p className="eyebrow text-ink-2">Brands I&rsquo;ve worked with</p>
-            <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-5 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <ul className="mt-5 grid grid-cols-1 gap-x-4 gap-y-5 min-[360px]:grid-cols-2 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
               {site.brands.map((b) => (
-                <li key={b.name} className="flex items-center gap-3">
+                <li key={b.name} className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   {b.logo && (
                     // Transparent logo straight on the page, centred in a fixed box so names line up.
-                    <span className="relative h-12 w-14 shrink-0">
+                    <span className="relative h-10 w-10 shrink-0 sm:h-12 sm:w-14">
                       <Image src={b.logo} alt={`${b.name} logo`} fill sizes="112px" className="object-contain" />
                     </span>
                   )}
-                  <span className="leading-tight">
-                    <span className="display block text-xl">{b.name}</span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="display block text-[1.05rem] sm:text-xl">{b.name}</span>
                     <span className="block text-[12px] text-ink-2">{b.note}</span>
                   </span>
                 </li>

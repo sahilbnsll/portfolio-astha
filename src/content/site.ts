@@ -653,8 +653,7 @@ export const site = {
     { years: "2020 – 2023", title: "BBA", org: "Babu Banarasi Das University, Lucknow" },
   ],
   tools: [
-    { short: "Ma", name: "Meta Ads Manager" },
-    { short: "Mb", name: "Meta Business Suite" },
+    { short: "Ma", name: "Meta Ads & Business Suite" },
     { short: "Ig", name: "Instagram Insights" },
     { short: "Yt", name: "YouTube Studio" },
     { short: "Cv", name: "Canva" },

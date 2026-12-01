@@ -58,12 +58,12 @@ export function Hero() {
               <PhotoStack className="w-full" />
               {/* Sticker, as in the reference portfolios. */}
               <span className="absolute -right-4 top-8 rotate-[6deg] rounded-2xl bg-mustard px-4 py-3 text-ink shadow-[0_6px_0_rgb(var(--ink))] sm:-right-8">
-                <span className="display block text-[1.75rem] leading-none">{site.badge.big}</span>
-                <span className="mt-1 block text-[11px] font-semibold uppercase leading-tight tracking-[0.12em]">{site.badge.small}</span>
+                <span className="display block text-[1.75rem] leading-[1.05]">{site.badge.big}</span>
+                <span className="mt-1.5 block text-[11px] font-semibold uppercase leading-tight tracking-[0.12em]">{site.badge.small}</span>
               </span>
             </div>
 
-            <div className="flex flex-col gap-8 lg:col-span-6 lg:col-start-7 lg:pb-4">
+            <div className="flex flex-col gap-8 lg:col-span-6 lg:col-start-7 lg:self-start lg:pt-[calc(var(--hw)*0.22)]">
               <ul className="space-y-2 text-xl sm:text-2xl">
                 {site.socials.map((s) => (
                   <li key={s.platform}>

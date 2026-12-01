@@ -6,6 +6,7 @@ import { ResumeButton } from "./ResumeButton";
 import { Icon, Sparkle, platformLabel } from "./Icon";
 import { Marquee } from "./Marquee";
 import { sendBrief } from "@/app/actions";
+import { PaperPlane, type PaperPlaneData } from "@/components/ui/paper-plane";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -87,7 +88,7 @@ export function Contact() {
         </div>
 
         <div className="lg:col-span-7" data-reveal style={{ ["--reveal-delay" as string]: "100ms" }}>
-          <BriefForm />
+          <LetterForm />
         </div>
         </div>
         <Sparkle className="absolute right-[6%] top-40 hidden h-14 w-14 text-mustard lg:block" animated />
@@ -98,129 +99,57 @@ export function Contact() {
 
 const REASONS = ["Full-time role", "Freelance project", "Reels & on-camera", "Just saying hi"];
 
-type Status = { state: "idle" } | { state: "sending" } | { state: "sent"; name: string } | { state: "error"; message: string };
-
 /**
- * A short brief sent straight to Astha's inbox through Formspree (see src/app/actions.ts).
- * If sending fails, the visitor gets a one-click email link with their message filled in.
+ * A letter to Astha that folds into a paper plane and flies off when sent (src/components/ui/paper-plane.tsx).
+ * It goes to her inbox through Formspree (src/app/actions.ts); if that fails, the card offers the
+ * same letter as a ready-to-send email.
  */
-function BriefForm() {
+function LetterForm() {
   const [reason, setReason] = useState(REASONS[0]);
-  const [status, setStatus] = useState<Status>({ state: "idle" });
-  const [fallback, setFallback] = useState("");
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (status.state === "sending") return;
-    const form = e.currentTarget;
-    const f = new FormData(form);
-    const input = {
-      reason,
-      name: String(f.get("name") ?? ""),
-      email: String(f.get("email") ?? ""),
-      company: String(f.get("company") ?? ""),
-      message: String(f.get("message") ?? ""),
-      website: String(f.get("website") ?? ""),
-    };
-
-    // Prepared in case sending fails: the same brief as a ready-to-send email.
-    const subject = `${reason}: ${input.name.trim()}${input.company.trim() ? ` (${input.company.trim()})` : ""}`;
-    const body = [`Hi ${site.firstName},`, "", input.message.trim(), "", `${input.name.trim()}${input.company.trim() ? `, ${input.company.trim()}` : ""}`].join("\n");
-    setFallback(`mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
-
-    setStatus({ state: "sending" });
-    const res = await sendBrief(input).catch(() => ({ ok: false as const, error: "The message couldn't be sent." }));
-    if (res.ok) {
-      setStatus({ state: "sent", name: input.name.trim().split(" ")[0] });
-      form.reset();
-      setReason(REASONS[0]);
-    } else {
-      setStatus({ state: "error", message: res.error });
-    }
+  const submit = async (d: PaperPlaneData) => {
+    const res = await sendBrief({ reason, name: d.name, email: d.email, company: d.company, message: d.message, website: d.website });
+    return res.ok ? { ok: true as const } : { ok: false as const, error: res.error };
   };
 
-  const field =
-    "mt-2 block w-full rounded-xl border border-ink/15 bg-paper px-4 py-3 text-[16px] text-ink placeholder:text-ink-2/60 focus:border-ink focus:outline-none focus:ring-2 focus:ring-mustard";
-
-  if (status.state === "sent") {
-    return (
-      <div className="rounded-[1.75rem] bg-paper p-6 text-ink shadow-[0_10px_0_rgb(var(--ink))] sm:p-8" role="status">
-        <span className="grid h-12 w-12 place-items-center rounded-full bg-forest text-paper">
-          <Icon name="check" className="h-6 w-6" />
-        </span>
-        <p className="display mt-5 text-3xl">Thanks, {status.name}!</p>
-        <p className="mt-2 text-ink-2">Your brief is in {site.firstName}&rsquo;s inbox. She usually replies within a day or two.</p>
-        <button type="button" onClick={() => setStatus({ state: "idle" })} className="pill mt-6 min-h-11 border border-ink/20 px-5 hover:border-ink">
-          Send another
-        </button>
-      </div>
-    );
-  }
-
-  const sending = status.state === "sending";
+  const mailto = (d: PaperPlaneData) => {
+    const company = d.company?.trim();
+    const subject = `${reason}: ${d.name.trim()}${company ? ` (${company})` : ""}`;
+    const body = [`Hi ${site.firstName},`, "", d.message.trim(), "", `${d.name.trim()}${company ? `, ${company}` : ""}`].join("\n");
+    return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   return (
-    <form onSubmit={onSubmit} className="rounded-[1.75rem] bg-paper p-6 text-ink shadow-[0_10px_0_rgb(var(--ink))] sm:p-8" aria-labelledby="brief-title" aria-busy={sending}>
-      <p id="brief-title" className="display text-3xl">
-        Send a quick brief
-      </p>
-      <fieldset className="mt-6">
-        <legend className="text-sm font-semibold">What&rsquo;s this about?</legend>
+    <div>
+      <fieldset className="mx-auto max-w-[460px]">
+        <legend className="text-sm font-semibold text-paper/90">What&rsquo;s this about?</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {REASONS.map((r) => (
-            <label key={r} className={`pill min-h-10 cursor-pointer border px-4 ${reason === r ? "border-ink bg-ink text-paper" : "border-ink/20 hover:border-ink"}`}>
+            <label
+              key={r}
+              className={`pill min-h-10 cursor-pointer border px-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-paper ${
+                reason === r ? "border-ink bg-ink text-paper" : "border-paper/45 text-paper hover:border-paper hover:bg-paper/10"
+              }`}
+            >
               <input type="radio" name="reason" value={r} checked={reason === r} onChange={() => setReason(r)} className="sr-only" />
               {r}
             </label>
           ))}
         </div>
       </fieldset>
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        <label className="block text-sm font-semibold">
-          Your name
-          <input name="name" required autoComplete="name" className={field} />
-        </label>
-        <label className="block text-sm font-semibold">
-          Your email
-          <input name="email" type="email" required autoComplete="email" className={field} />
-        </label>
-      </div>
-      <label className="mt-5 block text-sm font-semibold">
-        Company or brand <span className="font-normal text-ink-2">(optional)</span>
-        <input name="company" autoComplete="organization" className={field} />
-      </label>
-      <label className="mt-5 block text-sm font-semibold">
-        Message
-        <textarea name="message" required rows={4} placeholder="A line or two about the role, brand or project." className={`${field} resize-y`} />
-      </label>
-      {/* Honeypot: hidden from people, irresistible to bots. */}
-      <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-        <label>
-          Website
-          <input name="website" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
-
-      {status.state === "error" && (
-        <p role="alert" className="mt-5 rounded-xl bg-tomato/10 px-4 py-3 text-sm text-ink">
-          {status.message}{" "}
-          <a href={fallback} className="font-semibold underline decoration-tomato decoration-2 underline-offset-2">
-            Send it by email instead
-          </a>{" "}
-          or write to {site.email}.
-        </p>
-      )}
-
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[13px] text-ink-2">Goes straight to {site.firstName}&rsquo;s inbox.</p>
-        <button
-          type="submit"
-          disabled={sending}
-          className="pill min-h-12 bg-tomato px-6 text-paper hover:-translate-y-0.5 hover:shadow-[0_6px_0_rgb(var(--ink))] disabled:translate-y-0 disabled:cursor-wait disabled:opacity-70 disabled:shadow-none"
-        >
-          {sending ? "Sending…" : "Send brief"} <Icon name="send" className="h-4 w-4" />
-        </button>
-      </div>
-    </form>
+      <PaperPlane
+        to={site.firstName}
+        className="mt-6"
+        onSubmit={submit}
+        fallbackHref={mailto}
+        sentTitle="Your letter is in the air"
+        sentText={(d) => (
+          <>
+            {site.firstName} will read it soon and reply to <strong className="font-semibold text-ink">{d.email}</strong>, usually within a day or two.
+          </>
+        )}
+      />
+      <p className="mx-auto mt-6 max-w-[460px] text-center text-[13px] text-paper/80">Write it, sign it, hit send: it goes straight to {site.firstName}&rsquo;s inbox.</p>
+    </div>
   );
 }

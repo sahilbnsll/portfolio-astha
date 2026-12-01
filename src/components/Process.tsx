@@ -1,5 +1,6 @@
 import { site, type Platform } from "@/content/site";
 import { Icon, platformLabel } from "./Icon";
+import { MobileCalendar } from "./MobileCalendar";
 
 const chip: Partial<Record<Platform, string>> = {
   linkedin: "bg-forest text-paper",
@@ -62,7 +63,7 @@ export function Process() {
             </ul>
           </div>
 
-          {/* Month grid from tablet up; a plain list on phones, where a 7-column grid can't hold labels. */}
+          {/* Month grid with labels from tablet up; phones get a compact grid with icons (MobileCalendar). */}
           <div className="mt-6 hidden grid-cols-7 gap-px overflow-hidden rounded-xl bg-ink/10 md:grid" role="table" aria-label={`${calendar.month} posting calendar`}>
             {DAYS.map((d) => (
               <div key={d} role="columnheader" className="bg-paper-2 px-2 py-2 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-2">
@@ -88,17 +89,7 @@ export function Process() {
             ))}
           </div>
 
-          <ul className="mt-6 space-y-2 md:hidden">
-            {calendar.posts.map((p) => (
-              <li key={`${p.day}${p.label}`} className="flex items-center gap-3 text-sm">
-                <span className="num w-8 shrink-0 font-semibold text-ink-2">{p.day}</span>
-                <span className={`inline-flex min-w-0 items-center gap-1.5 rounded-md px-2 py-1 font-semibold ${chip[p.platform] ?? "bg-ink text-paper"}`}>
-                  <Icon name={p.platform} className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{p.label}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <MobileCalendar month={calendar.month} startsOn={calendar.startsOn} days={calendar.days} posts={calendar.posts} chip={chip} />
         </div>
       </div>
     </section>

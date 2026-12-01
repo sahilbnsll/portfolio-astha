@@ -71,7 +71,7 @@ export function Resume() {
                     <span className="grid aspect-square place-items-center rounded-xl bg-paper text-[15px] font-bold text-forest transition group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_0_rgb(var(--mustard))]" title={t.name}>
                       <ToolLogo name={t.name} className="h-[38%] w-[38%]" />
                     </span>
-                    <span className="mt-1.5 block truncate text-center text-[11px] text-paper/70">{t.name}</span>
+                    <span className="mt-1.5 block text-balance text-center text-[11px] leading-tight text-paper/70">{t.name}</span>
                   </li>
                 ))}
               </ul>

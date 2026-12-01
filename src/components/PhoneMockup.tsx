@@ -12,7 +12,7 @@ export function PhoneMockup({ study, className = "" }: { study: CaseStudy; class
     .join("")
     .slice(0, 2);
   return (
-    <div className={`relative w-[16.5rem] sm:w-[18rem] ${className}`} role="img" aria-label={`${study.brand}'s profile on a phone${profile.followers ? `: ${profile.followers} followers` : ""}`}>
+    <div className={`relative w-[min(16.5rem,calc(100vw-5.5rem))] sm:w-[18rem] ${className}`} role="img" aria-label={`${study.brand}'s profile on a phone${profile.followers ? `: ${profile.followers} followers` : ""}`}>
       <div className="rounded-[2.75rem] bg-ink p-[9px] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45),inset_0_0_0_1.5px_rgb(255_255_255/0.12)]">
         <div aria-hidden className="relative overflow-hidden rounded-[2.2rem] bg-white text-[#111]">
           {/* Status bar and dynamic island. */}
