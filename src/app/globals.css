@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Brand tokens. Change these six to re-skin the whole site for a different client.
+ * Values are space-separated RGB so Tailwind can apply opacity (bg-forest/80).
+ */
+:root {
+  --paper: 247 240 227; /* cream page */
+  --paper-2: 239 229 210; /* deeper cream for panels */
+  --ink: 22 22 19; /* near-black text */
+  --ink-2: 84 80 70; /* secondary text */
+  --forest: 47 62 44; /* deep green bands */
+  --forest-2: 36 48 34;
+  --mustard: 245 182 52;
+  --tomato: 232 85 58;
+  --clay: 160 82 52; /* results block */
+  --sand: 128 112 84; /* case-study brand card (dark enough for cream text) */
+  --line: 22 22 19;
+
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    @apply bg-mustard text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--tomato));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Anchor targets clear the sticky header. */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+@layer components {
+  /* The retro display serif: Fraunces with its soft, wonky axes turned up. */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  /* Outlined echo type ("SOCIAL", "RESUME" ghosted behind a heading). */
+  .outline-type {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-10;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em];
+  }
+  .pill {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition duration-200 ease-out;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-paper;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Scroll reveal: content is visible by default, and only hidden once JS has confirmed it can
+   reveal it again (html.js-reveal), so nothing is lost if scripts fail. */
+html.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js-reveal [data-reveal][data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Marquee edges fade out instead of cutting off. */
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Paper grain over the whole page, very faint, for the printed-poster feel. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
