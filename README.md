@@ -34,8 +34,21 @@ data, so replace all of it before the site goes live.
 | Resume download | `cvUrl` (file in `public/`) |
 
 Each case study also gets its own page at `/work/<slug>` with its own share image, so a single
-project can be sent as a link. The contact form opens the visitor's email app with their brief
-filled in, so there's no server and nothing is stored.
+project can be sent as a link.
+
+## Contact form setup (Formspree)
+
+The "Send a quick brief" form posts to [Formspree](https://formspree.io), which emails each
+message to Astha (`src/app/actions.ts`). To turn it on:
+
+1. Create a Formspree form whose recipient is Astha's email, and have her confirm the
+   verification email Formspree sends.
+2. Copy the form id from its endpoint, `https://formspree.io/f/<id>`.
+3. Put `FORMSPREE_FORM_ID=<id>` in `.env.local` (see `.env.example`) and in the Vercel project's
+   environment variables, then restart `npm run dev` / redeploy.
+
+Until it's set, the form says it isn't set up yet and offers a one-click "send it by email"
+link instead, so no message is lost.
 
 **Hover video on posts:** any tile takes `video: "/videos/clip.mp4"` (muted, plays on hover) with
 `image` as its poster.

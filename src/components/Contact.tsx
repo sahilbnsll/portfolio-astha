@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { ResumeButton } from "./ResumeButton";
 import { Icon, Sparkle, platformLabel } from "./Icon";
 import { Marquee } from "./Marquee";
+import { sendBrief } from "@/app/actions";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -97,29 +98,69 @@ export function Contact() {
 
 const REASONS = ["Full-time role", "Freelance project", "Reels & on-camera", "Just saying hi"];
 
+type Status = { state: "idle" } | { state: "sending" } | { state: "sent"; name: string } | { state: "error"; message: string };
+
 /**
- * A short brief that opens the visitor's email app with everything filled in. No server and no
- * stored data: the message goes from their inbox to hers.
+ * A short brief sent straight to Astha's inbox through Formspree (see src/app/actions.ts).
+ * If sending fails, the visitor gets a one-click email link with their message filled in.
  */
 function BriefForm() {
   const [reason, setReason] = useState(REASONS[0]);
+  const [status, setStatus] = useState<Status>({ state: "idle" });
+  const [fallback, setFallback] = useState("");
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const name = String(f.get("name") ?? "").trim();
-    const company = String(f.get("company") ?? "").trim();
-    const message = String(f.get("message") ?? "").trim();
-    const subject = `${reason}: ${name}${company ? ` (${company})` : ""}`;
-    const body = [`Hi ${site.firstName},`, "", message, "", `${name}${company ? `, ${company}` : ""}`].join("\n");
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (status.state === "sending") return;
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const input = {
+      reason,
+      name: String(f.get("name") ?? ""),
+      email: String(f.get("email") ?? ""),
+      company: String(f.get("company") ?? ""),
+      message: String(f.get("message") ?? ""),
+      website: String(f.get("website") ?? ""),
+    };
+
+    // Prepared in case sending fails: the same brief as a ready-to-send email.
+    const subject = `${reason}: ${input.name.trim()}${input.company.trim() ? ` (${input.company.trim()})` : ""}`;
+    const body = [`Hi ${site.firstName},`, "", input.message.trim(), "", `${input.name.trim()}${input.company.trim() ? `, ${input.company.trim()}` : ""}`].join("\n");
+    setFallback(`mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+
+    setStatus({ state: "sending" });
+    const res = await sendBrief(input).catch(() => ({ ok: false as const, error: "The message couldn't be sent." }));
+    if (res.ok) {
+      setStatus({ state: "sent", name: input.name.trim().split(" ")[0] });
+      form.reset();
+      setReason(REASONS[0]);
+    } else {
+      setStatus({ state: "error", message: res.error });
+    }
   };
 
   const field =
     "mt-2 block w-full rounded-xl border border-ink/15 bg-paper px-4 py-3 text-[16px] text-ink placeholder:text-ink-2/60 focus:border-ink focus:outline-none focus:ring-2 focus:ring-mustard";
 
+  if (status.state === "sent") {
+    return (
+      <div className="rounded-[1.75rem] bg-paper p-6 text-ink shadow-[0_10px_0_rgb(var(--ink))] sm:p-8" role="status">
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-forest text-paper">
+          <Icon name="check" className="h-6 w-6" />
+        </span>
+        <p className="display mt-5 text-3xl">Thanks, {status.name}!</p>
+        <p className="mt-2 text-ink-2">Your brief is in {site.firstName}&rsquo;s inbox. She usually replies within a day or two.</p>
+        <button type="button" onClick={() => setStatus({ state: "idle" })} className="pill mt-6 min-h-11 border border-ink/20 px-5 hover:border-ink">
+          Send another
+        </button>
+      </div>
+    );
+  }
+
+  const sending = status.state === "sending";
+
   return (
-    <form onSubmit={onSubmit} className="rounded-[1.75rem] bg-paper p-6 text-ink shadow-[0_10px_0_rgb(var(--ink))] sm:p-8" aria-labelledby="brief-title">
+    <form onSubmit={onSubmit} className="rounded-[1.75rem] bg-paper p-6 text-ink shadow-[0_10px_0_rgb(var(--ink))] sm:p-8" aria-labelledby="brief-title" aria-busy={sending}>
       <p id="brief-title" className="display text-3xl">
         Send a quick brief
       </p>
@@ -140,18 +181,44 @@ function BriefForm() {
           <input name="name" required autoComplete="name" className={field} />
         </label>
         <label className="block text-sm font-semibold">
-          Company or brand <span className="font-normal text-ink-2">(optional)</span>
-          <input name="company" autoComplete="organization" className={field} />
+          Your email
+          <input name="email" type="email" required autoComplete="email" className={field} />
         </label>
       </div>
+      <label className="mt-5 block text-sm font-semibold">
+        Company or brand <span className="font-normal text-ink-2">(optional)</span>
+        <input name="company" autoComplete="organization" className={field} />
+      </label>
       <label className="mt-5 block text-sm font-semibold">
         Message
         <textarea name="message" required rows={4} placeholder="A line or two about the role, brand or project." className={`${field} resize-y`} />
       </label>
+      {/* Honeypot: hidden from people, irresistible to bots. */}
+      <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+        <label>
+          Website
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
+      {status.state === "error" && (
+        <p role="alert" className="mt-5 rounded-xl bg-tomato/10 px-4 py-3 text-sm text-ink">
+          {status.message}{" "}
+          <a href={fallback} className="font-semibold underline decoration-tomato decoration-2 underline-offset-2">
+            Send it by email instead
+          </a>{" "}
+          or write to {site.email}.
+        </p>
+      )}
+
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[13px] text-ink-2">Opens your email app with this message ready to send.</p>
-        <button type="submit" className="pill min-h-12 bg-tomato px-6 text-paper hover:-translate-y-0.5 hover:shadow-[0_6px_0_rgb(var(--ink))]">
-          Write the email <Icon name="send" className="h-4 w-4" />
+        <p className="text-[13px] text-ink-2">Goes straight to {site.firstName}&rsquo;s inbox.</p>
+        <button
+          type="submit"
+          disabled={sending}
+          className="pill min-h-12 bg-tomato px-6 text-paper hover:-translate-y-0.5 hover:shadow-[0_6px_0_rgb(var(--ink))] disabled:translate-y-0 disabled:cursor-wait disabled:opacity-70 disabled:shadow-none"
+        >
+          {sending ? "Sending…" : "Send brief"} <Icon name="send" className="h-4 w-4" />
         </button>
       </div>
     </form>
