@@ -42,7 +42,7 @@ export function Gallery({ only }: { only?: string } = {}) {
               {only ? `${only} · ${items.length} live posts` : `Published work · ${site.work.length} posts`}
             </p>
             <h2 id="content-title" className="display mt-3 text-[clamp(3rem,8vw,6.5rem)]">
-              The real <span className="italic text-tomato">posts</span>
+              The real <span className="italic text-tomato-deep">posts</span>
               <Sparkle className="ml-2 inline h-[0.4em] w-[0.4em] align-top text-mustard" animated />
             </h2>
             <p className="mt-4 max-w-md text-lg text-ink-2">Tap any post to watch it right here, as it went live.</p>

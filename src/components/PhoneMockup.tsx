@@ -64,7 +64,7 @@ export function PhoneMockup({ study, className = "" }: { study: CaseStudy; class
               </p>
             ))}
             <div className="mt-2 grid grid-cols-2 gap-1.5 text-[9.5px] font-semibold">
-              <span className="rounded-md bg-[#0095F6] py-1 text-center text-white">Follow</span>
+              <span className="rounded-md bg-[#0077CC] py-1 text-center text-white">Follow</span>
               <span className="rounded-md bg-[#EFEFEF] py-1 text-center">Message</span>
             </div>
             <div className="mt-2.5 flex gap-2.5">

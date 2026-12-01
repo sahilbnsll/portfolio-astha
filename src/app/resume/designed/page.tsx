@@ -15,6 +15,7 @@ import { ToolLogo } from "@/components/ToolLogo";
 export const metadata: Metadata = {
   title: "Resume (designed)",
   description: `${site.name}, ${site.role}. ${site.tagline}`,
+  robots: { index: false, follow: false },
 };
 
 const experience = [

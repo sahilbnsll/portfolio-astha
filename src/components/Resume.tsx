@@ -7,7 +7,7 @@ import { ToolLogo } from "./ToolLogo";
 export function Resume() {
   return (
     <section id="resume" aria-labelledby="resume-title" className="relative overflow-hidden bg-forest py-24 text-paper sm:py-28">
-      <p aria-hidden className="display outline-type pointer-events-none absolute right-[-2%] top-10 select-none text-right text-[clamp(5rem,16vw,13rem)] uppercase leading-[0.82] text-mustard/25">
+      <p aria-hidden className="scroll-drift display outline-type pointer-events-none absolute right-[-2%] top-10 select-none text-right text-[clamp(5rem,16vw,13rem)] uppercase leading-[0.82] text-mustard/25">
         Resume
       </p>
 

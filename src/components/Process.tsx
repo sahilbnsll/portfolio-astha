@@ -4,7 +4,7 @@ import { MobileCalendar } from "./MobileCalendar";
 
 const chip: Partial<Record<Platform, string>> = {
   linkedin: "bg-forest text-paper",
-  instagram: "bg-tomato text-paper",
+  instagram: "bg-tomato-deep text-paper",
   tiktok: "bg-ink text-mustard",
   youtube: "bg-clay text-paper",
   pinterest: "bg-mustard text-ink",
@@ -31,14 +31,14 @@ export function Process() {
         <div data-reveal>
           <p className="eyebrow text-ink-2">How I work</p>
           <h2 id="process-title" className="display mt-3 text-[clamp(3rem,8vw,6.5rem)]">
-            From audit to <span className="italic text-tomato">report</span>
+            From audit to <span className="italic text-tomato-deep">report</span>
           </h2>
         </div>
 
         <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-ink/15 sm:grid-cols-2 lg:grid-cols-6">
           {site.process.map((s, i) => (
             <li key={s.title} className="bg-paper-2 p-6" data-reveal style={{ ["--reveal-delay" as string]: `${i * 60}ms` }}>
-              <span className="num text-sm font-semibold text-tomato">{String(i + 1).padStart(2, "0")}</span>
+              <span className="num text-sm font-semibold text-tomato-ink">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="display mt-3 text-3xl">{s.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{s.text}</p>
             </li>
@@ -64,14 +64,22 @@ export function Process() {
           </div>
 
           {/* Month grid with labels from tablet up; phones get a compact grid with icons (MobileCalendar). */}
-          <div className="mt-6 hidden grid-cols-7 gap-px overflow-hidden rounded-xl bg-ink/10 md:grid" role="table" aria-label={`${calendar.month} posting calendar`}>
+          {/* Screen readers get the month as a plain list; the grid below is visual only. */}
+          <ul className="sr-only">
+            {calendar.posts.map((p) => (
+              <li key={`${p.day}${p.label}`}>
+                Day {p.day}: {p.label} on {platformLabel[p.platform]}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 hidden grid-cols-7 gap-px overflow-hidden rounded-xl bg-ink/10 md:grid" aria-hidden>
             {DAYS.map((d) => (
-              <div key={d} role="columnheader" className="bg-paper-2 px-2 py-2 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-2">
+              <div key={d} className="bg-paper-2 px-2 py-2 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-2">
                 {d}
               </div>
             ))}
             {cells.map((day, i) => (
-              <div key={i} role="cell" className={`min-h-[5.5rem] bg-paper p-1.5 ${day ? "" : "bg-paper-2/60"}`}>
+              <div key={i} className={`min-h-[5.5rem] bg-paper p-1.5 ${day ? "" : "bg-paper-2/60"}`}>
                 {day && (
                   <>
                     <span className="num block px-1 text-[12px] font-semibold text-ink-2">{day}</span>

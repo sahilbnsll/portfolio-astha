@@ -740,7 +740,7 @@ export function PaperPlane({
 .${sc2} .pp-paper[data-hide]{visibility:hidden}
 .${sc2} .pp-paper[data-shake]{animation:${sc2}sh .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes ${sc2}sh{20%{transform:translateX(-8px) rotate(-.6deg)}50%{transform:translateX(7px) rotate(.5deg)}80%{transform:translateX(-3px)}}
-.${sc2} .pp-meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(9px,2.6cqw,11.5px);letter-spacing:.06em;color:rgba(22,22,19,.5);line-height:1.6;min-height:3.2em}
+.${sc2} .pp-meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(9px,2.6cqw,11.5px);letter-spacing:.06em;color:rgba(22,22,19,.66);line-height:1.6;min-height:3.2em}
 .${sc2} .pp-stamp{position:absolute;right:9%;top:6.5%;width:16%;aspect-ratio:1/1.2;background:var(--ac);outline:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;color:#fff;font-size:clamp(7px,2cqw,9px);font-weight:700;letter-spacing:.06em;box-shadow:0 2px 6px rgba(0,0,0,.12);transform:rotate(3deg)}
 .${sc2} .pp-stamp svg{width:46%}
 .${sc2} .pp-dear{margin-bottom:0;font-family:var(--font-hand),"Segoe Print",cursive;font-weight:600;font-size:clamp(24px,7cqw,31px);line-height:30px}
@@ -812,7 +812,7 @@ export function PaperPlane({
               </svg>
               AIR MAIL
             </div>
-            <p className="pp-dear pp-ruled" style={{ marginTop: "calc(26% - 70px)" }}>
+            <p className="pp-dear pp-ruled" style={{ marginTop: "max(1rem, calc(26% - 70px))" }}>
               Dear {to},
             </p>
             <textarea className="pp-msg pp-ruled" aria-label="Your message" placeholder={placeholder} value={data.message} onChange={(e) => setData({ ...data, message: e.target.value })} />

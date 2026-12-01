@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 import { ogSize, renderOg } from "@/lib/og";
 
-export const alt = "Case study";
+export const alt = `Social media case study by ${site.name}`;
 export const size = ogSize;
 export const contentType = "image/png";
 export const runtime = "edge";

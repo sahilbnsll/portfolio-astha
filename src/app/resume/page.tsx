@@ -15,7 +15,9 @@ import { ResumeButton } from "@/components/ResumeButton";
  */
 export const metadata: Metadata = {
   title: "Resume",
-  description: `${site.name}, ${site.role}. ${site.tagline}`,
+  description: `Resume of ${site.name}, ${site.role} in ${site.location}: experience at BNYPay, JSR Developers and RegisterKaro, skills, tools and education.`,
+  alternates: { canonical: "/resume" },
+  openGraph: { url: "/resume", title: `Resume · ${site.name}` },
 };
 
 const profile =
@@ -35,10 +37,10 @@ const experience = [
   {
     role: "Social Media Executive",
     org: "JSR Developers",
-    meta: "Real estate · Gurugram",
+    meta: "Interiors & architecture · Gurugram",
     years: "Jan – Jul 2026",
     points: [
-      "Face of the brand on camera: home tours, construction updates and before-and-after renovations.",
+      "Face of the brand on camera: home tours, site progress, design explainers and before-and-after renovations.",
       "Scripted, shot and edited Reels and YouTube Shorts, many as collabs with Build Glory.",
       "Built monthly calendars with the sales and design teams; tuned content on reach, engagement and enquiries.",
     ],
@@ -145,7 +147,7 @@ export default function ResumePage() {
           <div className="px-11 pb-10 pt-11">
             <header>
               <h1 className="display text-[46px] leading-none">{site.name}</h1>
-              <p className="mt-2 text-[12px] font-bold uppercase tracking-[0.2em] text-tomato">{site.role}</p>
+              <p className="mt-2 text-[12px] font-bold uppercase tracking-[0.2em] text-tomato-ink">{site.role}</p>
               <p className="mt-1 text-[11px] text-ink-2">Content · Meta ads · Lead generation</p>
             </header>
 
@@ -216,36 +218,36 @@ export default function ResumePage() {
           </div>
 
           {/* ── Sidebar ─────────────────────────────────────────── */}
-          <aside className="bg-forest px-7 pb-10 pt-11 text-paper">
+          <div className="bg-forest px-7 pb-10 pt-11 text-paper">
             <div className="relative mx-auto h-[150px] w-[150px] overflow-hidden rounded-full ring-4 ring-mustard">
               <Image src="/images/resume-photo.jpg" alt={`Photo of ${site.name}`} fill priority unoptimized sizes="150px" className="object-cover object-[50%_18%]" />
             </div>
 
             <section className="mt-7">
               <Heading light>Contact</Heading>
-              <ul className="mt-2.5 space-y-1.5 text-[10.5px]">
-                <li className="flex items-center gap-2">
+              <ul className="mt-2 text-[10.5px]">
+                <li className="flex min-h-6 items-center gap-2">
                   <Icon name="pin" className="h-3.5 w-3.5 shrink-0 text-mustard" /> {site.location}
                 </li>
-                <li className="flex items-center gap-2">
+                <li className="flex min-h-6 items-center gap-2">
                   <Icon name="mail" className="h-3.5 w-3.5 shrink-0 text-mustard" />
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                  <a href={`mailto:${site.email}`} className="inline-flex min-h-6 items-center">{site.email}</a>
                 </li>
                 {site.phone && (
-                  <li className="flex items-center gap-2">
+                  <li className="flex min-h-6 items-center gap-2">
                     <Icon name="phone" className="h-3.5 w-3.5 shrink-0 text-mustard" /> {site.phone}
                   </li>
                 )}
                 {linkedin && (
-                  <li className="flex items-center gap-2">
+                  <li className="flex min-h-6 items-center gap-2">
                     <Icon name="linkedin" className="h-3.5 w-3.5 shrink-0 text-mustard" />
-                    <a href={linkedin.url}>in/astha-shah465a92230</a>
+                    <a href={linkedin.url} className="inline-flex min-h-6 items-center">in/astha-shah465a92230</a>
                   </li>
                 )}
                 {instagram && (
-                  <li className="flex items-center gap-2">
+                  <li className="flex min-h-6 items-center gap-2">
                     <Icon name="instagram" className="h-3.5 w-3.5 shrink-0 text-mustard" />
-                    <a href={instagram.url}>{instagram.handle}</a>
+                    <a href={instagram.url} className="inline-flex min-h-6 items-center">{instagram.handle}</a>
                   </li>
                 )}
               </ul>
@@ -295,7 +297,7 @@ export default function ResumePage() {
                 ))}
               </ul>
             </section>
-          </aside>
+          </div>
         </article>
         </FitToWidth>
       </main>

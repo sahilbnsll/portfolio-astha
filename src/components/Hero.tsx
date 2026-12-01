@@ -57,7 +57,7 @@ export function Hero() {
             <div className="relative mx-auto w-[min(68vw,20rem)] lg:col-span-4 lg:col-start-2 lg:mx-0 lg:w-full">
               <PhotoStack className="w-full" />
               {/* Sticker, as in the reference portfolios. */}
-              <span className="absolute -right-4 top-8 rotate-[6deg] rounded-2xl bg-mustard px-4 py-3 text-ink shadow-[0_6px_0_rgb(var(--ink))] sm:-right-8">
+              <span className="absolute -right-3 bottom-5 z-20 rotate-[-5deg] rounded-2xl bg-mustard px-4 py-3 text-ink shadow-[0_6px_0_rgb(var(--ink))] sm:-right-8 sm:bottom-8">
                 <span className="display block text-[1.75rem] leading-[1.05]">{site.badge.big}</span>
                 <span className="mt-1.5 block text-[11px] font-semibold uppercase leading-tight tracking-[0.12em]">{site.badge.small}</span>
               </span>

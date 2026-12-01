@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { site } from "@/content/site";
+import { defaultDescription, keywords, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 /*
@@ -63,33 +64,41 @@ const fontVars = {
   "--font-hand": hand.style.fontFamily,
 } as React.CSSProperties;
 
-const description = `${site.name} is a ${site.role.toLowerCase()} based in ${site.location}. ${site.tagline}`;
-
-/** Absolute base for share-image URLs: the configured domain, Vercel's, or local dev. */
-const baseUrl =
-  site.url ||
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3005");
-
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
-  title: { default: `${site.name} · ${site.role}`, template: `%s · ${site.name}` },
-  description,
+  metadataBase: new URL(siteUrl),
+  title: { default: `${site.name} · ${site.role} in Gurugram`, template: `%s · ${site.name}` },
+  description: defaultDescription,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: "/about" }],
+  creator: site.name,
+  keywords,
+  category: "portfolio",
+  alternates: { canonical: "/" },
+  formatDetection: { telephone: false, address: false, email: false },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
-    title: `${site.name} · ${site.role}`,
-    description,
     type: "profile",
+    siteName: `${site.name} · ${site.role}`,
+    locale: "en_IN",
+    url: "/",
+    title: `${site.name} · ${site.role}`,
+    description: defaultDescription,
+    firstName: site.firstName,
+    lastName: site.name.split(" ").slice(1).join(" "),
   },
-  twitter: { card: "summary_large_image", title: `${site.name} · ${site.role}`, description },
+  twitter: { card: "summary_large_image", title: `${site.name} · ${site.role}`, description: defaultDescription },
 };
 
 export const viewport: Viewport = {
   themeColor: "#2F3E2C",
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" style={fontVars}>
+    <html lang="en-IN" style={fontVars}>
       <body className="grain">{children}</body>
     </html>
   );

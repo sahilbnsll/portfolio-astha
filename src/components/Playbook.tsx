@@ -130,7 +130,7 @@ function LinkedInMock() {
         href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7436741409069633536"
         target="_blank"
         rel="noreferrer"
-        className={`relative ml-auto block w-[76%] rotate-[3deg] overflow-hidden rounded-2xl bg-white text-[#191919] ${shadow}`}
+        className={`relative ml-auto block w-[76%] rotate-[1.5deg] overflow-hidden rounded-2xl bg-white text-[#191919] ${shadow}`}
       >
         <div className="relative aspect-video bg-tomato text-paper">
           <Image src="/images/work/rk-llp.jpg" alt="" fill sizes="320px" className="object-cover object-[50%_30%]" />
@@ -147,7 +147,7 @@ function LinkedInMock() {
         href="https://www.linkedin.com/feed/update/urn:li:activity:7533055154644746241"
         target="_blank"
         rel="noreferrer"
-        className={`relative -mt-9 block rotate-[-1.5deg] rounded-2xl bg-white p-5 text-[#191919] ${shadow}`}
+        className={`relative mt-5 block rotate-[-1deg] rounded-2xl bg-white p-5 text-[#191919] ${shadow}`}
       >
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-lg bg-ink font-display text-sm font-bold text-mustard">BP</span>

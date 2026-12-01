@@ -27,6 +27,9 @@ export function About() {
                 <Icon name="calendar" className="h-4 w-4" /> Book a discovery call
               </a>
             )}
+            <a href="/about" className="pill group bg-ink text-paper hover:-translate-y-0.5 hover:shadow-[0_6px_0_rgb(var(--mustard))]">
+              More about me <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
             <ResumeButton variant="outline" />
             <a href={`mailto:${site.email}`} className="pill border border-ink/25 hover:border-ink">
               <Icon name="mail" className="h-4 w-4" /> {site.email}

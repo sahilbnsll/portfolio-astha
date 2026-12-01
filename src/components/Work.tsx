@@ -16,7 +16,7 @@ export function Work() {
             </h2>
           </div>
           <p className="mt-5 max-w-lg text-lg text-paper/75" data-reveal>
-            A fintech on LinkedIn, a home builder on Instagram and YouTube, and a 200K-follower business brand. Each one starts with a calendar and ends with a review.
+            A fintech on LinkedIn, an interiors and architecture firm on Instagram and YouTube, and a 200K-follower business brand. Each one starts with a calendar and ends with a review.
           </p>
 
           {/* Table of contents: one big numbered row per case study, then the campaigns. */}

@@ -15,8 +15,10 @@
   --forest-2: 36 48 34;
   --mustard: 245 182 52;
   --tomato: 232 85 58;
+  --tomato-ink: 184 57 31; /* tomato for small text on cream (5:1 contrast) */
+  --tomato-deep: 191 63 39; /* full-bleed red sections: cream text passes AA (4.7:1) */
   --clay: 160 82 52; /* results block */
-  --sand: 128 112 84; /* case-study brand card (dark enough for cream text) */
+  --sand: 110 96 71; /* case-study brand card (cream text passes AA) */
   --line: 22 22 19;
 
   color-scheme: light;
@@ -121,5 +123,159 @@ html.js-reveal [data-reveal][data-shown="true"] {
   html.js-reveal [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ── Links and micro-interactions ─────────────────────────────────────────── */
+
+/* Underline that draws in from the left on hover. */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Header links: an underline grows under the hovered link and stays under the section in view. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.nav-link[aria-current]::after {
+  background: rgb(var(--tomato));
+}
+
+/* Buttons give a little when pressed. */
+.pill:active {
+  scale: 0.97;
+}
+
+/* Mobile menu items slide in one after another. */
+.mobile-menu .menu-item {
+  animation: menu-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Opening paragraph of a long read. */
+.drop-cap::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  font-weight: 700;
+  font-size: 4.1em;
+  line-height: 0.8;
+  color: rgb(var(--tomato));
+}
+
+/* Long-form legal text. */
+.prose-legal a {
+  color: rgb(var(--ink));
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--tomato));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.prose-legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-legal li + li {
+  margin-top: 0.4rem;
+}
+.prose-legal code {
+  border-radius: 0.375rem;
+  background: rgb(var(--paper-2));
+  padding: 0.1em 0.4em;
+  font-size: 0.9em;
+}
+
+/* Images that wipe into view (data-reveal="clip"); the oversized inset leaves room for stickers. */
+html.js-reveal [data-reveal="clip"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% -25% -25% -25%);
+  transition: clip-path 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js-reveal [data-reveal="clip"][data-shown="true"] {
+  clip-path: inset(-25% -25% -25% -25%);
+}
+
+/* ── Scroll-linked motion (progressive: only where the browser supports it) ── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Ghosted section words drift sideways as their section passes. */
+    .scroll-drift {
+      animation: scroll-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes scroll-drift {
+      from {
+        translate: 4% 0;
+      }
+      to {
+        translate: -4% 0;
+      }
+    }
+  }
+}
+
+/* ── Page transitions between pages (cross-document view transitions) ─────── */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-out 0.25s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.45s cubic-bezier(0, 0, 0.2, 1) both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  html.js-reveal [data-reveal="clip"] {
+    clip-path: none;
+  }
+  .mobile-menu .menu-item {
+    animation: none;
   }
 }

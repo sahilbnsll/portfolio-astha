@@ -2,9 +2,11 @@ import { site } from "@/content/site";
 import { Icon, Sparkle, platformLabel } from "./Icon";
 import { LocalTime } from "./LocalTime";
 import { ResumeButton } from "./ResumeButton";
+import { ShareBar } from "./ShareBar";
+import { absolute } from "@/lib/seo";
 
 const explore = [
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/#playbook", label: "Platforms" },
   { href: "/#work", label: "Selected work" },
   { href: "/#content", label: "Real posts" },
@@ -111,10 +113,19 @@ export function Footer() {
         </div>
       </div>
 
+      <div className="container-page mt-10">
+        <ShareBar url={absolute("/")} title={`${site.name} · ${site.role}`} text={`${site.name}, ${site.role}: ${site.tagline}`} tone="dark" label="Share this portfolio" />
+      </div>
+
       <div className="mt-8 border-t border-paper/15">
         <div className="container-page flex flex-col gap-5 py-6 text-[13px] text-paper/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {site.name}. All rights reserved.
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>
+              © {year} {site.name}. All rights reserved.
+            </span>
+            <a href="/privacy" className="link-underline text-paper/75 hover:text-paper">
+              Privacy
+            </a>
           </p>
           <p className="hidden md:block">
             {site.role} · {site.specialty}

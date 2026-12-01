@@ -22,13 +22,13 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-tomato text-paper">
+    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-tomato-deep text-paper">
       <div className="border-b border-paper/25 py-4 text-paper">
         <Marquee items={["Let's talk", "Let's create", "Let's grow"]} itemClassName="text-[clamp(1.75rem,4vw,3rem)]" duration={30} />
       </div>
 
       <div className="container-page py-24 sm:py-28">
-        <p className="eyebrow text-paper/80" data-reveal>
+        <p className="eyebrow text-paper" data-reveal>
           {site.availability}
         </p>
         <h2 id="contact-title" className="display mt-4 max-w-5xl text-[clamp(3rem,9vw,7.5rem)] leading-[0.92]" data-reveal>
@@ -71,12 +71,12 @@ export function Contact() {
 
         <ul className="grid gap-px overflow-hidden rounded-2xl bg-paper/25">
           {site.socials.map((s) => (
-            <li key={s.platform} className="bg-tomato">
+            <li key={s.platform} className="bg-tomato-deep">
               <a href={s.url} target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-4 p-6 transition-colors hover:bg-paper/10">
                 <span className="flex items-center gap-3">
                   <Icon name={s.platform} className="h-6 w-6" />
                   <span>
-                    <span className="block text-sm text-paper/75">{platformLabel[s.platform]}</span>
+                    <span className="block text-sm text-paper">{platformLabel[s.platform]}</span>
                     <span className="block font-semibold">{s.handle}</span>
                   </span>
                 </span>
@@ -122,7 +122,7 @@ function LetterForm() {
   return (
     <div>
       <fieldset className="mx-auto max-w-[460px]">
-        <legend className="text-sm font-semibold text-paper/90">What&rsquo;s this about?</legend>
+        <legend className="text-sm font-semibold text-paper">What&rsquo;s this about?</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {REASONS.map((r) => (
             <label
@@ -149,7 +149,7 @@ function LetterForm() {
           </>
         )}
       />
-      <p className="mx-auto mt-6 max-w-[460px] text-center text-[13px] text-paper/80">Write it, sign it, hit send: it goes straight to {site.firstName}&rsquo;s inbox.</p>
+      <p className="mx-auto mt-6 max-w-[460px] text-center text-[13px] text-paper">Write it, sign it, hit send: it goes straight to {site.firstName}&rsquo;s inbox.</p>
     </div>
   );
 }

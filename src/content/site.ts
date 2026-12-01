@@ -131,7 +131,7 @@ export const site = {
   intro:
     "I handle the whole loop: write and shoot the content, edit it, post it on schedule, put money behind what works on Meta, and follow up every lead until it becomes a customer.",
   bio: [
-    "I'm a social media manager who works across LinkedIn, Instagram and YouTube. Right now I run content for BNYPay, a payments startup, turning fintech jargon into posts business owners actually read. Before that I was the face of JSR Developers on camera, presenting home tours, construction updates and before-and-after renovations.",
+    "I'm a social media manager who works across LinkedIn, Instagram and YouTube. Right now I run content for BNYPay, a payments startup, turning fintech jargon into posts business owners actually read. Before that I was the face of JSR Developers, an interior design and architecture firm, presenting home tours, site progress and before-and-after renovations on camera.",
     "I've written and presented video explainers on camera for RegisterKaro's 200K-follower LinkedIn page, managed 8–9 client accounts at once, and I create brand collabs on my own Instagram. I'm finishing an MBA in Marketing Management.",
     "Day to day that means handling accounts end to end: posting and scheduling, writing and scripting, editing videos in CapCut, designing in Canva, drafting faster with Claude AI, running Meta and Instagram ads, and following up leads until they turn into customers.",
   ],
@@ -213,7 +213,7 @@ export const site = {
       does: [
         "Reels for JSR Developers, many in collab with Build Glory: home tours, renovations, design explainers",
         "Hooks in Hinglish and English, written for the scroll: “2D mein confusion… 3D mein conversion.”",
-        "On camera as the brand's face: interiors, construction updates, service highlights",
+        "On camera as the brand's face: interiors, site progress, design highlights",
         "Calls to action that bring in enquiries: “DM ‘HOME’ to start”",
         "Creator collabs on my own page for Evereve, VEGA and Swahaa Skincare",
         "Monthly calendars planned with the sales and design teams",
@@ -379,11 +379,11 @@ export const site = {
       slug: "jsr-developer",
       brand: "JSR Developers",
       handle: "@jsrdeveloper",
-      category: "Real estate & interiors · Instagram + YouTube",
+      category: "Interiors & architecture · Instagram + YouTube",
       accent: "forest",
       profileStyle: "instagram",
       summary:
-        "JSR Developers builds homes and interiors in Gurugram, often in collab with Build Glory. I ran their social media end to end and became the face of the company on camera, presenting home tours, construction updates, renovations and design explainers.",
+        "JSR Developers is an interior design and architecture firm in Gurugram, often working in collab with Build Glory. I ran their social media end to end and became the face of the company on camera, presenting home tours, site progress, renovations and design explainers.",
       role: "Social Media Executive: calendars, scripts, shoots, on-camera presenting, posting, engagement and analytics.",
       duration: "Jan – Jul 2026",
       platforms: ["instagram", "youtube"],
@@ -408,7 +408,7 @@ export const site = {
       ],
       goals: [
         "Grow engagement and visibility with consistent Reels",
-        "Build trust by showing real construction progress",
+        "Build trust by showing real projects as they take shape",
         "Turn content into enquiries with a clear DM call to action",
         "Keep every month's content aligned with sales goals",
       ],
@@ -434,7 +434,7 @@ export const site = {
       },
       results: {
         period: "Jan – Jul 2026",
-        headline: "A builder with a face, and a feed built to bring in enquiries.",
+        headline: "A design studio with a face, and a feed built to bring in enquiries.",
         bullets: [
           "Consistent engagement growth and stronger visibility through Reel campaigns and storytelling.",
           "Content planned with sales and design teams around lead generation and conversion.",
@@ -533,7 +533,7 @@ export const site = {
   brands: [
     { name: "BNYPay", note: "Fintech · current", logo: "/logos/brands/bnypay-icon.png" },
     { name: "RegisterKaro", note: "Business services", logo: "/logos/brands/registerkaro.svg" },
-    { name: "JSR Developers", note: "Real estate", logo: "/logos/brands/jsr.png" },
+    { name: "JSR Developers", note: "Interiors & architecture", logo: "/logos/brands/jsr.png" },
     { name: "Build Glory", note: "Interiors · collabs", logo: "/logos/brands/build-glory.png" },
     { name: "Evereve", note: "Creator collab", logo: "/logos/brands/evereve.png" },
     { name: "VEGA", note: "Creator collab", logo: "/logos/brands/vega.png" },

@@ -70,3 +70,11 @@ one of her real posts.
 Hero → About + stats → Platform playbook → Services → Selected work (contents + case studies) →
 Campaigns → How I work + content calendar → Content wall → Resume → Testimonials → Contact.
 Reorder or remove sections in `src/app/page.tsx`.
+
+## SEO, sharing and security
+
+- **Domain:** canonical links, the sitemap and share previews use `site.url` in `src/content/site.ts`. Leave it empty on Vercel and it falls back to the project's production domain; set it (e.g. `https://asthashah.com`) once a custom domain is connected.
+- **Generated routes:** `/sitemap.xml`, `/robots.txt` (preview deployments are kept out of search), `/manifest.webmanifest`, app icons, and a share image per page (`opengraph-image.tsx`) with her photo.
+- **Structured data:** Person, WebSite, ProfilePage, case-study CreativeWork and breadcrumbs (`src/lib/seo.ts`).
+- **Security headers:** set in `next.config.mjs`. The Content Security Policy only allows this site plus the LinkedIn, Instagram and YouTube players; if you add another embed or script host, add it there.
+- **Fonts** are self-hosted in `src/app/fonts`, so builds never depend on Google Fonts.

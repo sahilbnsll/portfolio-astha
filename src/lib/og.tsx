@@ -48,6 +48,11 @@ export async function renderOg({ eyebrow, title, subtitle, chips }: { eyebrow: s
     .split(" ")
     .map((w) => w[0])
     .join("");
+  // Her portrait, bundled with this route (a 540×680 crop), falling back to initials.
+  const photo = await fetch(new URL("./og-portrait.jpg", import.meta.url))
+    .then((r) => (r.ok ? r.arrayBuffer() : null))
+    .catch(() => null);
+  const sub = subtitle.length > 120 ? `${subtitle.slice(0, subtitle.lastIndexOf(" ", 117))}…` : subtitle;
 
   return new ImageResponse(
     (
@@ -59,7 +64,7 @@ export async function renderOg({ eyebrow, title, subtitle, chips }: { eyebrow: s
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontFamily: "Fraunces", fontSize: title.length > 14 ? 96 : 120, lineHeight: 0.95, letterSpacing: -3 }}>{title}</span>
-            <span style={{ marginTop: 24, fontSize: 32, lineHeight: 1.3, color: C.mustard, maxWidth: 680 }}>{subtitle}</span>
+            <span style={{ marginTop: 24, fontSize: 32, lineHeight: 1.3, color: C.mustard, maxWidth: 680 }}>{sub}</span>
           </div>
           <div style={{ display: "flex", gap: 12 }}>
             {chips.map((c) => (
@@ -86,9 +91,15 @@ export async function renderOg({ eyebrow, title, subtitle, chips }: { eyebrow: s
               fontFamily: "Fraunces",
               fontSize: 130,
               color: C.forest,
+              overflow: "hidden",
             }}
           >
-            {initials}
+            {photo ? (
+              // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+              <img src={photo as unknown as string} width={270} height={340} style={{ width: 270, height: 340, objectFit: "cover" }} />
+            ) : (
+              initials
+            )}
           </div>
           <div style={{ position: "absolute", top: 30, right: 0, display: "flex" }}>
             <Sparkle size={64} color={C.mustard} />

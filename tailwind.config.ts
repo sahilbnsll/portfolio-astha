@@ -16,6 +16,8 @@ const config: Config = {
         "forest-2": "rgb(var(--forest-2) / <alpha-value>)",
         mustard: "rgb(var(--mustard) / <alpha-value>)",
         tomato: "rgb(var(--tomato) / <alpha-value>)",
+        "tomato-ink": "rgb(var(--tomato-ink) / <alpha-value>)",
+        "tomato-deep": "rgb(var(--tomato-deep) / <alpha-value>)",
         clay: "rgb(var(--clay) / <alpha-value>)",
         sand: "rgb(var(--sand) / <alpha-value>)",
         line: "rgb(var(--line) / <alpha-value>)",

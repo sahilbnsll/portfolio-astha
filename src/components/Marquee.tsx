@@ -32,7 +32,8 @@ export function Marquee({
     </div>
   );
   return (
-    <div className={`marquee-mask overflow-hidden ${className}`}>
+    // Outlined marquees are ornament (the "SOCIAL MEDIA" bands), so screen readers skip them.
+    <div className={`marquee-mask overflow-hidden ${className}`} aria-hidden={outline || undefined}>
       <div
         className="flex w-max animate-marquee motion-reduce:animate-none"
         style={{

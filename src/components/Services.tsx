@@ -7,7 +7,7 @@ export function Services() {
     <section id="services" className="relative overflow-hidden bg-forest py-24 text-paper sm:py-28">
       <div className="container-page">
         <div className="relative" data-reveal>
-          <p aria-hidden className="display outline-type pointer-events-none select-none text-right text-[clamp(4rem,14vw,11rem)] uppercase leading-[0.85] text-mustard/35">
+          <p aria-hidden className="scroll-drift display outline-type pointer-events-none select-none text-right text-[clamp(4rem,14vw,11rem)] uppercase leading-[0.85] text-mustard/35">
             Services
           </p>
           <div className="relative -mt-[clamp(1.6rem,5vw,4rem)] flex items-start gap-3">

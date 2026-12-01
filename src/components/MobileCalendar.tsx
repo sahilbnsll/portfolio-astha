@@ -40,22 +40,21 @@ export function MobileCalendar({
 
   return (
     <div className="mt-6 md:hidden">
-      <div className="grid grid-cols-7 gap-1" role="grid" aria-label={`${month} posting calendar`}>
+      <div className="grid grid-cols-7 gap-1" role="group" aria-label={`${month}: tap a day to see its post`}>
         {DAYS.map((d, i) => (
-          <div key={i} role="columnheader" className="pb-1 text-center text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-2">
+          <div key={i} aria-hidden className="pb-1 text-center text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-2">
             {d}
           </div>
         ))}
         {cells.map((day, i) => {
-          if (!day) return <div key={i} role="gridcell" className="aspect-square rounded-lg bg-paper-2/60" />;
+          if (!day) return <div key={i} aria-hidden className="aspect-square rounded-lg bg-paper-2/60" />;
           const list = byDay.get(day) ?? [];
           const active = day === selected;
           return (
             <button
               key={i}
               type="button"
-              role="gridcell"
-              aria-selected={active}
+              aria-pressed={active}
               aria-label={`${day}${list.length ? `: ${list.map((p) => `${p.label} on ${platformLabel[p.platform]}`).join(", ")}` : ", no post"}`}
               onClick={() => setSelected(day)}
               className={`flex aspect-square flex-col items-center justify-between rounded-lg p-1 transition ${

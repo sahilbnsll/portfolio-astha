@@ -14,7 +14,7 @@ const accents = {
     blockMuted: "text-paper/90",
     box: "bg-clay text-paper",
     results: "bg-clay text-paper",
-    chip: "bg-tomato text-paper",
+    chip: "bg-tomato-deep text-paper",
   },
   forest: {
     stroke: "text-forest",
@@ -39,6 +39,7 @@ const accents = {
  * then the results, with the client's feed on a phone and the numbers in an insights screen.
  */
 export function CaseStudy({ study, index, preview = false }: { study: Study; index: number; preview?: boolean }) {
+  const Title = preview ? "h3" : "h1";
   const a = accents[study.accent];
   const number = String(index + 1).padStart(2, "0");
 
@@ -66,9 +67,10 @@ export function CaseStudy({ study, index, preview = false }: { study: Study; ind
             <p className={`eyebrow ${a.blockMuted}`}>
               {study.category} · {study.duration}
             </p>
-            <h3 id={`${study.slug}-title`} className="display mt-3 break-words text-[clamp(2.4rem,10.5vw,6.5rem)] leading-[0.95]">
+            {/* The page's main heading on a case-study page; a section heading in the home preview. */}
+            <Title id={`${study.slug}-title`} className="display mt-3 break-words text-[clamp(2.4rem,10.5vw,6.5rem)] leading-[0.95]">
               {study.brand}
-            </h3>
+            </Title>
             <p className={`mt-6 max-w-lg text-[17px] leading-relaxed ${a.blockMuted}`}>{study.summary}</p>
             <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-[15px] empty:hidden">
               {study.links.map((l) => (
@@ -143,7 +145,7 @@ export function CaseStudy({ study, index, preview = false }: { study: Study; ind
           </div>
 
           <div className="lg:col-span-6" data-reveal style={{ ["--reveal-delay" as string]: "100ms" }}>
-            <h4 className="display text-[clamp(2.75rem,6vw,4.5rem)]">The goals</h4>
+            <h2 className="display text-[clamp(2.75rem,6vw,4.5rem)]">The goals</h2>
             <ul className={`mt-5 space-y-2.5 rounded-xl p-6 text-[16px] ${a.box}`}>
               {study.goals.map((g) => (
                 <li key={g} className="flex gap-3">
@@ -153,7 +155,7 @@ export function CaseStudy({ study, index, preview = false }: { study: Study; ind
               ))}
             </ul>
 
-            <h5 className="mt-10 text-lg font-semibold">Skills applied</h5>
+            <h3 className="mt-10 text-lg font-semibold">Skills applied</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {study.skills.map((s) => (
                 <li key={s} className="tag">
@@ -162,7 +164,7 @@ export function CaseStudy({ study, index, preview = false }: { study: Study; ind
               ))}
             </ul>
 
-            <h5 className="mt-8 text-lg font-semibold">Tools &amp; apps</h5>
+            <h3 className="mt-8 text-lg font-semibold">Tools &amp; apps</h3>
             <ul className="mt-3 grid grid-cols-2 gap-3">
               {study.tools.map((t) => (
                 <li key={t} className="flex items-center gap-3 text-[15px] font-medium">
@@ -178,9 +180,9 @@ export function CaseStudy({ study, index, preview = false }: { study: Study; ind
 
         {/* The tasks. */}
         <div className="mt-24">
-          <h4 className="display text-[clamp(2.75rem,6vw,4.5rem)]" data-reveal>
+          <h2 className="display text-[clamp(2.75rem,6vw,4.5rem)]" data-reveal>
             The tasks
-          </h4>
+          </h2>
           <div className="mt-10 grid gap-12 lg:grid-cols-3 lg:gap-10">
             <Task n="01" title="Brand research" delay={0}>
               <dl className="space-y-5">
@@ -238,13 +240,13 @@ export function CaseStudy({ study, index, preview = false }: { study: Study; ind
 
         {/* The results. */}
         <div className="mt-24">
-          <h4 className="display text-[clamp(2.75rem,6vw,4.5rem)]" data-reveal>
+          <h2 className="display text-[clamp(2.75rem,6vw,4.5rem)]" data-reveal>
             The results
-          </h4>
+          </h2>
           <div className={`relative mt-8 grid items-center gap-10 rounded-[1.75rem] px-6 py-10 sm:px-12 lg:grid-cols-12 ${a.results}`} data-reveal>
             <div className="lg:col-span-7">
               <p className="display text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.05]">{study.results.headline}</p>
-              <p className="mt-6 text-sm font-semibold uppercase tracking-[0.14em] opacity-80">{study.results.period}</p>
+              <p className="mt-6 text-sm font-semibold uppercase tracking-[0.14em]">{study.results.period}</p>
               <ul className="mt-3 space-y-2.5 text-[16px]">
                 {study.results.bullets.map((b) => (
                   <li key={b} className="flex gap-3">
@@ -276,10 +278,10 @@ export function CaseStudy({ study, index, preview = false }: { study: Study; ind
 function Task({ n, title, delay, children }: { n: string; title: string; delay: number; children: React.ReactNode }) {
   return (
     <div data-reveal style={{ ["--reveal-delay" as string]: `${delay}ms` }} className="border-t-2 border-ink pt-5">
-      <h5 className="text-lg font-semibold">
+      <h3 className="text-lg font-semibold">
         <span className="num mr-2 text-ink-2">{n} —</span>
         {title}
-      </h5>
+      </h3>
       <div className="mt-5">{children}</div>
     </div>
   );

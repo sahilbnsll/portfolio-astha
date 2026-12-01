@@ -13,26 +13,20 @@ import { Services } from "@/components/Services";
 import { Testimonials } from "@/components/Testimonials";
 import { Work } from "@/components/Work";
 import { site } from "@/content/site";
+import { JsonLd } from "@/components/JsonLd";
+import { absolute, ids, personLd, websiteLd } from "@/lib/seo";
 
-/** Structured data so search engines can show her as a person with a role and profiles. */
-const personLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
-  description: site.tagline,
-  email: `mailto:${site.email}`,
-  address: { "@type": "PostalAddress", addressLocality: site.location },
-  sameAs: site.socials.map((s) => s.url),
-  knowsAbout: site.skills,
-  alumniOf: site.education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.org })),
-  ...(site.url ? { url: site.url } : {}),
-}).replace(/</g, "\\u003c");
+/** Structured data: the site, the person behind it, and this page as her profile. */
+const graph = [
+  websiteLd,
+  personLd,
+  { "@type": "ProfilePage", "@id": `${absolute("/")}#webpage`, url: absolute("/"), name: `${site.name} · ${site.role}`, isPartOf: { "@id": ids.website }, mainEntity: { "@id": ids.person }, inLanguage: "en-IN" },
+];
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personLd }} />
+      <JsonLd graph={graph} />
       <Header />
       <main id="main">
         <Hero />
